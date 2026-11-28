@@ -14,12 +14,9 @@
     "designer": "Designer",
     "clienttab": "Fonts",
     "reporttitle": "Fonts Report",
-    "report": {
-        "title": "Fonts Report"
-    },
     "type_enabled_widget": "Typeface Enabled",
     "valid_widget": "Font Validity",
-    "duplicate_widget": "Font Duplicates", 
+    "duplicate_widget": "Font Duplicates",
     "copy_protected_widget": "Copy Protection",
     "vendor_widget": "Font Vendors",
     "type_widget": "Font Types",

@@ -1,16 +1,6 @@
 <div id="fonts-tab"></div>
 
-<div id="lister" style="font-size: large; float: right;">
-    <a href="/show/listing/fonts/fonts" title="List">
-        <i class="btn btn-default tab-btn fa fa-list-alt"></i>
-    </a>
-</div>
-<div id="report_btn" style="font-size: large; float: right;">
-    <a href="/show/report/fonts/fonts" title="Report">
-        <i class="btn btn-default tab-btn fa fa-bar-chart-o"></i>
-    </a>
-</div>
-<h2><i class="fa fa-font" style="font-size:14px; border:0.1px solid #ccc; border-radius:4px; padding:5px 5px; vertical-align:text-top;"></i> <span data-i18n="fonts.clienttab"></span></h2>
+<h2 data-i18n="fonts.clienttab"></h2>
 
 <div id="fonts-msg" data-i18n="listing.loading" class="col-lg-12 text-center"></div>
 
