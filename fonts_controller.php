@@ -35,10 +35,6 @@ class Fonts_controller extends Module_controller
      {
         $obj = new View();
 
-        if (! $this->authorized()) {
-            $obj->view('json', array('msg' => array('error' => 'Not authenticated')));
-            return;
-        }
         
         $fonts = new Fonts_model();
         $obj->view('json', array('msg' => $fonts->get_fonts()));
@@ -54,10 +50,6 @@ class Fonts_controller extends Module_controller
      {
         $obj = new View();
 
-        if (! $this->authorized()) {
-            $obj->view('json', array('msg' => array('error' => 'Not authenticated')));
-            return;
-        }
         
         $fonts = new Fonts_model();
         $obj->view('json', array('msg' => $fonts->get_vendor()));
@@ -73,10 +65,6 @@ class Fonts_controller extends Module_controller
      {
         $obj = new View();
 
-        if (! $this->authorized()) {
-            $obj->view('json', array('msg' => array('error' => 'Not authenticated')));
-            return;
-        }
         
         $fonts = new Fonts_model();
         $obj->view('json', array('msg' => $fonts->get_type()));
@@ -149,10 +137,6 @@ class Fonts_controller extends Module_controller
      {
         $obj = new View();
 
-        if (! $this->authorized()) {
-            $obj->view('json', array('msg' => 'Not authorized'));
-            return;
-        }
 
         $queryobj = new Fonts_model();
         $fonts_tab = array();
