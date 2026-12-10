@@ -1,6 +1,77 @@
 // Fonts module functions
 
 /**
+ * Type enabled filter
+ */
+var type_enabled_filter = function(colNumber, d) {
+    if (d.search.value.match(/^type_enabled_yes$/)) {
+        d.columns[colNumber].search.value = '= 1';
+        d.search.value = '';
+    }
+    
+    if (d.search.value.match(/^type_enabled_no$/)) {
+        d.columns[colNumber].search.value = '= 0';
+        d.search.value = '';
+    }
+}
+
+/**
+ * Valid filter
+ */
+var valid_filter = function(colNumber, d) {
+    if (d.search.value.match(/^valid_yes$/)) {
+        d.columns[colNumber].search.value = '= 1';
+        d.search.value = '';
+    }
+    
+    if (d.search.value.match(/^valid_no$/)) {
+        d.columns[colNumber].search.value = '= 0';
+        d.search.value = '';
+    }
+}
+
+/**
+ * Duplicate filter
+ */
+var duplicate_filter = function(colNumber, d) {
+    if (d.search.value.match(/^duplicate_yes$/)) {
+        d.columns[colNumber].search.value = '= 1';
+        d.search.value = '';
+    }
+    
+    if (d.search.value.match(/^duplicate_no$/)) {
+        d.columns[colNumber].search.value = '= 0';
+        d.search.value = '';
+    }
+}
+
+/**
+ * Shared risk formatter (yes = red, no = green)
+ */
+var risk_yes_no_risk_formatter = function(col, row){
+    var cell = $('td:eq('+col+')', row),
+        value = cell.text().trim();
+    value = value === '1' ? mr.label(i18n.t('yes'), 'danger') :
+        (value === '0' ? mr.label(i18n.t('no'), 'success') : '');
+    cell.html(value);
+}
+
+/**
+ * Copy protected filter
+ */
+var copy_protected_filter = function(colNumber, d) {
+    if (d.search.value.match(/^copy_protected_yes$/)) {
+        d.columns[colNumber].search.value = '= 1';
+        d.search.value = '';
+    }
+    
+    if (d.search.value.match(/^copy_protected_no$/)) {
+        d.columns[colNumber].search.value = '= 0';
+        d.search.value = '';
+    }
+}
+
+/**
  * Vendor filter  
  */
 var vendor_filter = function(colNumber, d) {
@@ -8,7 +79,7 @@ var vendor_filter = function(colNumber, d) {
     if (d.search.value.match(/^vendor:/)) {
         // Remove the vendor: prefix and use the rest as search value
         var vendorName = d.search.value.replace(/^vendor:/, '');
-        d.columns[colNumber].search.value = '= ' + vendorName;
+        d.columns[colNumber].search.value = vendorName === 'Unknown' ? ' ' : vendorName;
         d.search.value = '';
     }
 }
@@ -21,7 +92,7 @@ var type_filter = function(colNumber, d) {
     if (d.search.value.match(/^type:/)) {
         // Remove the type: prefix and use the rest as search value
         var typeName = d.search.value.replace(/^type:/, '');
-        d.columns[colNumber].search.value = '= ' + typeName;
+        d.columns[colNumber].search.value = typeName === 'Unknown' ? ' ' : typeName;
         d.search.value = '';
     }
 }
@@ -34,7 +105,7 @@ var type_name_filter = function(colNumber, d) {
     if (d.search.value.match(/^typename:/)) {
         // Remove the typename: prefix and use the rest as search value
         var typeName = d.search.value.replace(/^typename:/, '');
-        d.columns[colNumber].search.value = '= ' + typeName;
+        d.columns[colNumber].search.value = typeName === 'Unknown' ? ' ' : typeName;
         d.search.value = '';
     }
-} 
+}

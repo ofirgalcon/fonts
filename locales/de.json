@@ -31,6 +31,12 @@
     "type": "Typ",
     "name": "Name",
     "tooltips": {
-        "installed_fonts": "Zeigt Schriftarten auf allen Clients. Jeder Eintrag zeigt den Schriftartnamen und die Anzahl der Installationen."
+        "installed_fonts": "Zählt Schriftarten auf allen Macs, nicht Macs. Jeder Eintrag ist ein Schriftartname und wie oft er gemeldet wurde.",
+        "copy_protected": "Zählt Schriftarten auf allen Macs. Rot bedeutet kopiergeschützt, grün nicht geschützt.",
+        "duplicate": "Zählt Schriftarten auf allen Macs. Rot bedeutet doppelt, grün nicht doppelt.",
+        "type_enabled": "Zählt Schriftarten auf allen Macs. Rot bedeutet deaktiviert, grün aktiviert.",
+        "valid": "Zählt Schriftarten auf allen Macs. Rot bedeutet ungültig, grün gültig.",
+        "vendor": "Zählt Schriftarten auf allen Macs. Jeder Eintrag ist ein Hersteller und wie viele Schriftarten ihn nennen.",
+        "type": "Zählt Schriftarten auf allen Macs. Jeder Eintrag ist ein Schrifttyp und wie viele Schriftarten ihn verwenden."
     }
 }

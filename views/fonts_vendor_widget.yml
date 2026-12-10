@@ -6,4 +6,6 @@ i18n_tooltip: fonts.tooltips.vendor
 icon: fa-building
 listing_link: /show/listing/fonts/fonts
 search_key: label
-badge: count 
+search_prefix: "vendor:"
+i18n_empty_result: fonts.nofonts
+badge: count

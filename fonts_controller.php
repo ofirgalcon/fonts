@@ -8,9 +8,6 @@
  **/
 class Fonts_controller extends Module_controller
 {
-    private $allowed_scrollbox_columns = array('type_name', 'vendor', 'type');
-    private $allowed_button_columns = array('type_enabled', 'valid', 'duplicate', 'copy_protected');
-
     /*** Protect methods with auth! ****/
     function __construct()
     {
@@ -93,29 +90,28 @@ class Fonts_controller extends Module_controller
      **/
     public function get_list($column)
     {
-        if (! $this->authorized()) {
-            jsonView(array('error' => 'Not authenticated'));
-            return;
-        }
+        // Remove non-column name characters
+        $column = preg_replace("/[^A-Za-z0-9_\-]/", '', $column);
 
-        $column = $this->sanitize_column($column, $this->allowed_scrollbox_columns);
-        if (! $column) {
-            jsonView(array('error' => 'Invalid column'));
-            return;
+        // Keep Unknown bucket (empty/null labels) so listing filters still work.
+        $label = "COALESCE(NULLIF(`".$column."`, ''), 'Unknown')";
+        $sql = "SELECT COUNT(*) AS count, $label AS label
+                FROM fonts
+                LEFT JOIN reportdata USING (serial_number)
+                WHERE 1=1
+                ".get_machine_group_filter('AND')."
+                GROUP BY $label
+                ORDER BY count DESC";
+
+        // High-cardinality type_name list — keep the scrollbox usable.
+        if ($column === 'type_name') {
+            $sql .= ' LIMIT 200';
         }
 
         $fonts = new Fonts_model();
-        $sql = "SELECT COUNT(CASE WHEN `".$column."` <> '' AND `".$column."` IS NOT NULL THEN 1 END) AS count, `".$column."` AS label
-                FROM fonts
-                LEFT JOIN reportdata USING (serial_number)
-                ".get_machine_group_filter()."
-                GROUP BY `".$column."`
-                ORDER BY count DESC";
-
         $out = [];
         foreach ($fonts->query($sql) as $obj) {
             if ("$obj->count" !== "0") {
-                $obj->label = $obj->label ? $obj->label : 'Unknown';
                 $out[] = $obj;
             }
         }
@@ -131,22 +127,17 @@ class Fonts_controller extends Module_controller
      **/
     public function get_button_widget($column)
     {
-        if (! $this->authorized()) {
-            jsonView(array('error' => 'Not authenticated'));
-            return;
-        }
+        // Remove non-column name characters
+        $column = preg_replace("/[^A-Za-z0-9_\-]/", '', $column);
 
-        $column = $this->sanitize_column($column, $this->allowed_button_columns);
-        if (! $column) {
-            jsonView(array('error' => 'Invalid column'));
-            return;
-        }
-
-        $sql = "SELECT COUNT(CASE WHEN `".$column."` = '1' THEN 1 END) AS 'yes',
-                    COUNT(CASE WHEN `".$column."` = '0' THEN 1 END) AS 'no'
+        // Integer compares (boolean/tinyint columns). WHERE 1=1 avoids a bare
+        // WHERE when the machine-group filter is empty.
+        $sql = "SELECT COUNT(CASE WHEN `".$column."` = 1 THEN 1 END) AS 'yes',
+                    COUNT(CASE WHEN `".$column."` = 0 THEN 1 END) AS 'no'
                     FROM fonts
                     LEFT JOIN reportdata USING (serial_number)
-                    WHERE ".get_machine_group_filter('');
+                    WHERE 1=1
+                    ".get_machine_group_filter('AND');
 
         $out = [];
         $queryobj = new Fonts_model();
@@ -158,16 +149,6 @@ class Fonts_controller extends Module_controller
         }
 
         jsonView($out);
-    }
-
-    private function sanitize_column($column, $allowed_columns)
-    {
-        $column = preg_replace("/[^A-Za-z0-9_\-]/", '', (string) $column);
-        if (! in_array($column, $allowed_columns, true)) {
-            return '';
-        }
-
-        return $column;
     }
 
     /**
@@ -182,6 +163,8 @@ class Fonts_controller extends Module_controller
             $obj->view('json', array('msg' => 'Not authorized'));
             return;
         }
+
+        $serial_number = preg_replace('/[^A-Za-z0-9_\-]/', '', (string) $serial_number);
 
         $queryobj = new Fonts_model();
         $fonts_tab = array();

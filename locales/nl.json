@@ -31,6 +31,12 @@
     "type": "Type",
     "name": "Naam",
     "tooltips": {
-        "installed_fonts": "Toont lettertypen op alle clients. Elke vermelding toont de lettertypenaam en het aantal installaties."
+        "installed_fonts": "Telt lettertypen op alle Macs, niet Macs. Elke vermelding is een lettertypenaam en hoe vaak die is gemeld.",
+        "copy_protected": "Telt lettertypen op alle Macs. Rood betekent kopieerbeveiligd, groen niet beveiligd.",
+        "duplicate": "Telt lettertypen op alle Macs. Rood betekent dubbel, groen niet dubbel.",
+        "type_enabled": "Telt lettertypen op alle Macs. Rood betekent uitgeschakeld, groen ingeschakeld.",
+        "valid": "Telt lettertypen op alle Macs. Rood betekent ongeldig, groen geldig.",
+        "vendor": "Telt lettertypen op alle Macs. Elke vermelding is een aanbieder en hoeveel lettertypen die noemen.",
+        "type": "Telt lettertypen op alle Macs. Elke vermelding is een lettertypetype en hoeveel lettertypen dat type gebruiken."
     }
 }

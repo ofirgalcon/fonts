@@ -6,7 +6,7 @@
     "outline": "Outline",
     "valid": "Valid",
     "path": "Path",
-    "version": "version   ",
+    "version": "Version",
     "trademark": "Trademark",
     "vendor": "Vendor",
     "copyright": "Copyright",
@@ -31,12 +31,12 @@
     "type": "Type",
     "name": "Name",
     "tooltips": {
-        "installed_fonts": "Shows fonts across all clients. Each entry displays the font name and count of installations.",
-        "copy_protected": "Shows copy protected fonts. Red indicates copy protected, green not protected.",
-        "duplicate": "Shows duplicate fonts. Each entry displays the font name and count.",
-        "type_enabled": "Shows typeface enabled status. Red indicates disabled, green enabled.",
-        "valid": "Shows font validity. Red indicates invalid, green valid.",
-        "vendor": "Shows font vendors. Each entry displays the vendor name and count.",
-        "type": "Shows font types. Each entry displays the type name and count."
+        "installed_fonts": "Typeface name counts across Macs (not Mac counts)—how often each name was reported.",
+        "copy_protected": "Typeface counts: red copy-protected, green not.",
+        "duplicate": "Typeface counts: red duplicate, green unique.",
+        "type_enabled": "Typeface counts: red disabled, green enabled.",
+        "valid": "Typeface counts: red invalid, green valid.",
+        "vendor": "Typeface counts by vendor name across Macs.",
+        "type": "Typeface counts by font type across Macs."
     }
 }

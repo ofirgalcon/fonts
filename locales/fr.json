@@ -6,7 +6,7 @@
     "outline": "Souligné",
     "valid": "Valide",
     "path": "Chemin",
-    "version": "version   ",
+    "version": "version",
     "trademark": "Marque déposée",
     "vendor": "Vendeur",
     "copyright": "Copyright",
@@ -31,6 +31,12 @@
     "type": "Type",
     "name": "Nom",
     "tooltips": {
-        "installed_fonts": "Affiche les polices sur tous les clients. Chaque entrée affiche le nom de la police et le nombre d'installations."
+        "installed_fonts": "Comptes de noms de caractères (pas de Mac)—fréquence de chaque nom.",
+        "copy_protected": "Compte les caractères sur tous les Mac. Rouge signifie protégé contre la copie, vert non protégé.",
+        "duplicate": "Compte les caractères sur tous les Mac. Rouge signifie dupliqué, vert non dupliqué.",
+        "type_enabled": "Compte les caractères sur tous les Mac. Rouge signifie désactivé, vert activé.",
+        "valid": "Compte les caractères sur tous les Mac. Rouge signifie non valide, vert valide.",
+        "vendor": "Compte les caractères sur tous les Mac. Chaque entrée est un éditeur et le nombre de caractères qui le citent.",
+        "type": "Nombre de caractères par type de police sur tous les Mac."
     }
 }
