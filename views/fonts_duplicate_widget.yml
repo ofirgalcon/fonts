@@ -2,7 +2,6 @@ type: button
 widget_id: fonts_duplicate-widget
 api_url: /module/fonts/get_button_widget/duplicate
 i18n_title: fonts.duplicate_widget
-i18n_tooltip: fonts.tooltips.duplicate
 listing_link: /show/listing/fonts/fonts
 icon: fa-copy
 buttons:
