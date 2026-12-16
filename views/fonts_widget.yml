@@ -6,6 +6,5 @@ i18n_tooltip: fonts.tooltips.installed_fonts
 icon: fa-font
 listing_link: /show/listing/fonts/fonts
 search_key: label
-search_prefix: "typename:"
 i18n_empty_result: fonts.nofonts
 badge: count
